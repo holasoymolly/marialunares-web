@@ -132,6 +132,13 @@ export interface Release {
    * precio en Lemon Squeezy, hay que cambiarlo aquí: no se lee de su API.
    */
   priceUsd?: number;
+  /**
+   * Audio de un sencillo para el reproductor propio, en /public (MP3 a 128 kbps).
+   * En EPs y álbumes va en cada pista (`tracks[].audio`). Tiene prioridad sobre
+   * SoundCloud y Bandcamp, cuyos reproductores fallan si el navegador bloquea
+   * las cookies de terceros (iPhone, navegador de Instagram).
+   */
+  audio?: string;
   /** Pista de SoundCloud para el adelanto embebido de la página. */
   soundcloudTrackUrl?: string;
   /**
@@ -164,6 +171,7 @@ export const releases: Release[] = [
     isrc: "DO-A1R-26-00012",
     durationSeconds: 291,
     cover: "/images/covers/ml-lejos-coverart.webp",
+    audio: "/audio/lejos/lejos.mp3",
     descriptionEs:
       "Marcharse cansada y abrir las alas igual. Lejos es dejar atrás las cenizas grises que te dieron y buscar el sol un pasito a la vez, aunque duela.",
     descriptionEn:
@@ -257,6 +265,7 @@ Aunque duela, ya ves`,
     durationSeconds: 270,
     reissueYear: 2026,
     cover: "/images/covers/ml-sabes-correr-coverart.webp",
+    audio: "/audio/sabes-correr/sabes-correr.mp3",
     descriptionEs:
       "Sabes Correr nació en 2017 y renace hoy, terminada como siempre debió sonar. Un adiós entre dos que corren en direcciones opuestas: trip-hop oscuro con guitarras, texturas psicodélicas y sonidos espaciales.",
     descriptionEn:
@@ -307,7 +316,8 @@ Y buena suerte`,
       date: "2026-09-07",
       broadcast: true,
     },
-    checkoutUrl: "https://marialunares.lemonsqueezy.com/checkout/buy/3d3adc09-ffe6-4384-be81-2b0d4d5d0bd5",
+    checkoutUrl:
+      "https://marialunares.lemonsqueezy.com/checkout/buy/3d3adc09-ffe6-4384-be81-2b0d4d5d0bd5",
     priceUsd: 1.5,
     // Se conserva el smart link anterior; al tener hasPage, la grid enlaza a la página propia.
     externalUrl: "https://hypeddit.com/wdp8t4",
@@ -325,8 +335,10 @@ Y buena suerte`,
     tracks: [
       {
         title: "Asfalto",
+        audio: "/audio/de-noche/01-asfalto.mp3",
         isrc: "DO-A1R-26-00008",
-        soundcloudTrackUrl: "https://soundcloud.com/marialunares/01-asfalto-de-noche",
+        soundcloudTrackUrl:
+          "https://soundcloud.com/marialunares/01-asfalto-de-noche",
         lyrics: `Donde las sombras fluyan
 Bailando en la oscuridad
 Debajo de las estrellas
@@ -342,8 +354,10 @@ Pounding, pounding`,
       },
       {
         title: "Andando",
+        audio: "/audio/de-noche/02-andando.mp3",
         isrc: "DO-A1R-26-00009",
-        soundcloudTrackUrl: "https://soundcloud.com/marialunares/02-andando-de-noche",
+        soundcloudTrackUrl:
+          "https://soundcloud.com/marialunares/02-andando-de-noche",
         lyrics: `[Verso]
 Andando
 Andando
@@ -358,6 +372,7 @@ Feeling it
       },
       {
         title: "Humo",
+        audio: "/audio/de-noche/03-humo.mp3",
         isrc: "DO-A1R-26-00010",
         soundcloudTrackUrl: "https://soundcloud.com/marialunares/humo-de-noche",
         lyrics: `[Verso]
@@ -378,8 +393,10 @@ El abismo es mío`,
       },
       {
         title: "Fantasmas",
+        audio: "/audio/de-noche/04-fantasmas.mp3",
         isrc: "DO-A1R-26-00011",
-        soundcloudTrackUrl: "https://soundcloud.com/marialunares/04-fantasmas-de-noche",
+        soundcloudTrackUrl:
+          "https://soundcloud.com/marialunares/04-fantasmas-de-noche",
         lyrics: `[Verso]
 Escondida me habla una luz
 Siento el peso, es una cruz
@@ -400,7 +417,8 @@ Están las almas`,
     // Extracto de la reseña de Discolai. Se cita una frase con atribución; el
     // texto completo es de su autor. Falta el enlace al original.
     press: {
-      quote: "En este EP, ambos aspectos —la producción y la voz— se fusionan de manera perfecta.",
+      quote:
+        "En este EP, ambos aspectos —la producción y la voz— se fusionan de manera perfecta.",
       author: "Max Cueto",
       outlet: "Discolai",
     },
@@ -459,11 +477,31 @@ Están las almas`,
     descriptionEn:
       "The same song run through five different heads. Arialdo AP, Maria Lunares, Mkni, Romnie and Ben Garcia remix Sol, taking it from slow to aggressive and experimental, never repeating themselves.",
     tracks: [
-      { title: "Sol (A Trip x Arialdo AP)", isrc: "DO-A1R-26-00002" },
-      { title: "Sol (A Trip x Maria Lunares)", isrc: "DO-A1R-26-00003" },
-      { title: "Sol (A Trip x Mkni)", isrc: "DO-A1R-26-00004" },
-      { title: "Sol (A Trip x Romnie)", isrc: "DO-A1R-26-00005" },
-      { title: "Sol (A Trip x Ben Garcia)", isrc: "DO-A1R-26-00006" },
+      {
+        title: "Sol (A Trip x Arialdo AP)",
+        isrc: "DO-A1R-26-00002",
+        audio: "/audio/sol-trips/01-arialdo-ap.mp3",
+      },
+      {
+        title: "Sol (A Trip x Maria Lunares)",
+        isrc: "DO-A1R-26-00003",
+        audio: "/audio/sol-trips/02-maria-lunares.mp3",
+      },
+      {
+        title: "Sol (A Trip x Mkni)",
+        isrc: "DO-A1R-26-00004",
+        audio: "/audio/sol-trips/03-mkni.mp3",
+      },
+      {
+        title: "Sol (A Trip x Romnie)",
+        isrc: "DO-A1R-26-00005",
+        audio: "/audio/sol-trips/04-romnie.mp3",
+      },
+      {
+        title: "Sol (A Trip x Ben Garcia)",
+        isrc: "DO-A1R-26-00006",
+        audio: "/audio/sol-trips/05-ben-garcia.mp3",
+      },
     ],
     credits: {
       writtenBy: "Maria Lunares",
@@ -492,6 +530,7 @@ Están las almas`,
     // ISRC previo, asignado por la distribuidora en 2024. No se reemplaza.
     isrc: "QZ-K6J-23-30648",
     cover: "/images/covers/ml-sol-coverart.webp",
+    audio: "/audio/sol/sol.mp3",
     descriptionEs:
       "Amor sin ironía. Sol es la admiración por alguien que calienta como el sol y quema igual, y el asombro de haberse encontrado por una casualidad que nadie esperaba.",
     descriptionEn:
@@ -572,6 +611,7 @@ Que no lo entiendo
     isrc: "QZ-ES8-21-96511",
     durationSeconds: 358,
     cover: "/images/covers/ml-sabes-coverart.webp",
+    audio: "/audio/sabes/sabes.mp3",
     descriptionEs:
       "Un sueño. Alguien se ahoga en la orilla, alguien lo lleva otra vez al mar, y al final no se sabe quién salvó a quién.",
     descriptionEn:
@@ -615,13 +655,12 @@ Y tú sabes cómo envolverme`,
     title: "Luna",
     year: 2020,
     cover: "/images/covers/ml-luna-coverart.webp",
-    descriptionEs:
-      "Dos fases de la misma canción: llena y cuarto menguante.",
-    descriptionEn:
-      "Two phases of the same song: full and waning.",
+    descriptionEs: "Dos fases de la misma canción: llena y cuarto menguante.",
+    descriptionEn: "Two phases of the same song: full and waning.",
     tracks: [
       {
         title: "Luna (Llena)",
+        audio: "/audio/luna/01-luna-llena.mp3",
         isrc: "QZ-HNB-20-67146",
         durationSeconds: 353,
         soundcloudTrackUrl: "https://soundcloud.com/marialunares/luna-llena",
@@ -637,9 +676,11 @@ Pero déjame probar tus labios debajo de ellas`,
       },
       {
         title: "Luna (Cuarto Menguante)",
+        audio: "/audio/luna/02-luna-cuarto-menguante.mp3",
         isrc: "QZ-HNB-20-67148",
         durationSeconds: 353,
-        soundcloudTrackUrl: "https://soundcloud.com/marialunares/luna-cuarto-menguante",
+        soundcloudTrackUrl:
+          "https://soundcloud.com/marialunares/luna-cuarto-menguante",
       },
     ],
     credits: {
@@ -666,6 +707,7 @@ Pero déjame probar tus labios debajo de ellas`,
     isrc: "QZ-HN8-20-10707",
     durationSeconds: 533,
     cover: "/images/covers/ml-sombra-coverart.webp",
+    audio: "/audio/sombra/sombra.mp3",
     descriptionEs:
       "Nadar otra vez contra la corriente del mismo río. Y una calma que cuelga del alma como una sombra.",
     descriptionEn:
@@ -703,6 +745,7 @@ Que cuelga de mi alma`,
     isrc: "QZ-HN4-20-97705",
     durationSeconds: 347,
     cover: "/images/covers/ml-raices-coverart.webp",
+    audio: "/audio/raices/raices.mp3",
     descriptionEs:
       "Un punto azul en medio de un abismo. Raíces es venir de dos ramas profundas y que igual todos digan que pareces de otro lugar.",
     descriptionEn:

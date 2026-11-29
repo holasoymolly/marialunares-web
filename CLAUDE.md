@@ -60,6 +60,7 @@ src/
   components/       layout, Seo, BackgroundMusic, YouTubeFacade, SoundCloudFacade,
                     AudioPlaylist (reproductor propio, audio en public/audio/), BandcampFacade,
                     Newsletter{Provider,Modal,Form}
+  lib/              pauseOtherAudio.ts (un solo reproductor sonando a la vez)
   data/             releases.ts (catálogo de canciones) · photos.ts (galería de /fotos)
   i18n/             translations.ts (ES/EN dictionary) + useTranslations.ts
   styles/           globals.css
@@ -110,6 +111,15 @@ se dijeron, sin traducir, también en la versión inglesa.
 **Sencillo o disco.** Un sencillo pone su letra en `lyrics`. Un EP o álbum usa `tracks[]`: la
 página lista las pistas numeradas, cada una con su título, su nota y su letra. Los dos casos
 conviven; `sabes-correr` y `lejos` son sencillos, `de-noche` y `sol-trips` son discos.
+
+**Audio (reproductor propio).** Cada canción se escucha con `AudioPlaylist`, con el MP3 servido desde
+`public/audio/<slug>/` (128 kbps: `ffmpeg -i <mp3 de estudio/> -c:a libmp3lame -b:a 128k -ar 44100
+-map_metadata -1 public/audio/<slug>/<nn-nombre>.mp3`). Sencillo: `audio` en el release; disco:
+`audio` en cada pista. Tiene prioridad sobre `soundcloudTrackUrl` y `bandcampAlbumId`, que quedan de
+reserva: sus reproductores fallan cuando el navegador bloquea las cookies de terceros (iPhone con
+cookies bloqueadas, navegador de Instagram; caso real, nov-2026). Solo suena uno a la vez: al dar
+play, `src/lib/pauseOtherAudio.ts` pausa los demás `<audio>` (el de fondo incluido). *Jueves* sigue en SoundCloud: es
+versión de una canción ajena y no se aloja aquí.
 
 El sitemap (`src/pages/sitemap.xml.ts`) se genera desde ese mismo array, así que la ruta nueva
 aparece sola. No hay ningún otro archivo que tocar.

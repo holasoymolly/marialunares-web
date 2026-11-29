@@ -91,7 +91,15 @@ export default function ReleasePage({ release }: ReleasePageProps) {
           audio: tr.audio as string,
           durationSeconds: tr.durationSeconds,
         }))
-      : null;
+      : release.audio
+        ? [
+            {
+              title: release.title,
+              audio: release.audio,
+              durationSeconds: release.durationSeconds,
+            },
+          ]
+        : null;
   const links = release.links ?? {};
   const platformLinks = [
     {
@@ -245,19 +253,19 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                 />
               )}
 
-              {/* Adelanto: el embed solo se monta tras el clic */}
-              {release.soundcloudTrackUrl ? (
+              {/* Reproductor propio si hay audio en /public; si no, embed (se monta tras el clic) */}
+              {playlist ? (
+                <section>
+                  <SectionLabel>{t.release.listen}</SectionLabel>
+                  <AudioPlaylist tracks={playlist} />
+                </section>
+              ) : release.soundcloudTrackUrl ? (
                 <section>
                   <SectionLabel>{t.release.listen}</SectionLabel>
                   <SoundCloudFacade
                     trackUrl={release.soundcloudTrackUrl}
                     title={release.title}
                   />
-                </section>
-              ) : playlist ? (
-                <section>
-                  <SectionLabel>{t.release.listen}</SectionLabel>
-                  <AudioPlaylist tracks={playlist} />
                 </section>
               ) : (
                 release.bandcampAlbumId && (
@@ -303,7 +311,8 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                             </p>
                           )}
 
-                          {track.soundcloudTrackUrl && (
+                          {/* Con audio propio la pista ya suena en el reproductor de arriba. */}
+                          {track.soundcloudTrackUrl && !track.audio && (
                             <div className="mt-5">
                               <SoundCloudFacade
                                 trackUrl={track.soundcloudTrackUrl}
