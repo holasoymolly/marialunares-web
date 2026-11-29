@@ -7,7 +7,8 @@ import { releases } from "@/data/releases";
 // Música de fondo: toda la música con audio propio (public/audio), de la más
 // nueva a la más vieja. La cola sale sola de releases.ts ordenada por año (a
 // igual año, el orden del array), así que una canción nueva entra sola al
-// principio. Sencillo = su `audio`; disco = cada pista con `audio`. Lo que no
+// principio. Sencillo = su `audio`; disco = cada pista con `audio`
+// (o solo las de `backgroundTracks`, si el disco lo pone). Lo que no
 // tiene audio propio (Jueves, en SoundCloud) no entra.
 type QueueItem = { title: string; src: string };
 
@@ -15,8 +16,11 @@ const QUEUE: QueueItem[] = [...releases]
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
   .flatMap((release) => {
     if (release.audio) return [{ title: release.title, src: release.audio }];
-    return (release.tracks ?? []).flatMap((track) =>
-      track.audio ? [{ title: track.title, src: track.audio }] : [],
+    return (release.tracks ?? []).flatMap((track, i) =>
+      track.audio &&
+      (!release.backgroundTracks || release.backgroundTracks.includes(i + 1))
+        ? [{ title: track.title, src: track.audio }]
+        : [],
     );
   });
 
