@@ -9,12 +9,19 @@ interface BandcampFacadeProps {
   trackCount: number;
   /** Título del disco, solo para etiquetas accesibles. */
   title: string;
+  /** Página del disco en Bandcamp: salida si el navegador bloquea las cookies del reproductor. */
+  albumUrl?: string;
 }
 
 // Mismo criterio que SoundCloudFacade: el iframe de Bandcamp solo se monta tras
 // el clic. Se usa para lo que no está en SoundCloud (los demos), con la lista
 // de pistas visible para que se pueda elegir qué escuchar.
-export default function BandcampFacade({ albumId, trackCount, title }: BandcampFacadeProps) {
+export default function BandcampFacade({
+  albumId,
+  trackCount,
+  title,
+  albumUrl,
+}: BandcampFacadeProps) {
   const { t } = useTranslations();
   const [active, setActive] = useState(false);
 
@@ -26,15 +33,30 @@ export default function BandcampFacade({ albumId, trackCount, title }: BandcampF
       `https://bandcamp.com/EmbeddedPlayer/album=${albumId}/size=large/bgcol=000000/` +
       `linkcol=ffffff/artwork=none/tracklist=true/transparent=true/`;
 
+    // Si el navegador bloquea cookies de terceros (iPhone con cookies bloqueadas,
+    // navegador de Instagram), Bandcamp muestra un aviso en vez del reproductor.
+    // Desde aquí no se puede detectar, así que el enlace va siempre debajo.
     return (
-      <iframe
-        title={`${t.release.bandcampPlayerLabel}: ${title}`}
-        width="100%"
-        height={height}
-        src={src}
-        seamless
-        style={{ border: "none", borderRadius: "0.5rem", maxWidth: "34rem" }}
-      />
+      <div className="flex flex-col gap-3">
+        <iframe
+          title={`${t.release.bandcampPlayerLabel}: ${title}`}
+          width="100%"
+          height={height}
+          src={src}
+          seamless
+          style={{ border: "none", borderRadius: "0.5rem", maxWidth: "34rem" }}
+        />
+        {albumUrl && (
+          <a
+            href={albumUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm underline underline-offset-4 opacity-70 transition hover:opacity-100"
+          >
+            {t.release.bandcampFallback} ↗
+          </a>
+        )}
+      </div>
     );
   }
 
