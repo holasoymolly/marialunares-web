@@ -60,6 +60,7 @@ src/
   components/       layout, Seo, BackgroundMusic, YouTubeFacade, SoundCloudFacade,
                     AudioPlaylist (reproductor propio, audio en public/audio/), BandcampFacade,
                     Newsletter{Provider,Modal,Form}
+  lib/              pauseOtherAudio.ts (un solo reproductor sonando a la vez)
   data/             releases.ts (catálogo de canciones) · photos.ts (galería de /fotos)
   i18n/             translations.ts (ES/EN dictionary) + useTranslations.ts
   styles/           globals.css
@@ -116,7 +117,8 @@ conviven; `sabes-correr` y `lejos` son sencillos, `de-noche` y `sol-trips` son d
 -map_metadata -1 public/audio/<slug>/<nn-nombre>.mp3`). Sencillo: `audio` en el release; disco:
 `audio` en cada pista. Tiene prioridad sobre `soundcloudTrackUrl` y `bandcampAlbumId`, que quedan de
 reserva: sus reproductores fallan cuando el navegador bloquea las cookies de terceros (iPhone con
-cookies bloqueadas, navegador de Instagram; caso real, nov-2026). *Jueves* sigue en SoundCloud: es
+cookies bloqueadas, navegador de Instagram; caso real, nov-2026). Solo suena uno a la vez: al dar
+play, `src/lib/pauseOtherAudio.ts` pausa los demás `<audio>` (el de fondo incluido). *Jueves* sigue en SoundCloud: es
 versión de una canción ajena y no se aloja aquí.
 
 El sitemap (`src/pages/sitemap.xml.ts`) se genera desde ese mismo array, así que la ruta nueva

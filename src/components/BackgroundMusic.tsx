@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useTranslations } from "@/i18n/useTranslations";
+import { pauseOtherAudio } from "@/lib/pauseOtherAudio";
 
 // "Lejos", con el audio en /public: sin el iframe de SoundCloud, que falla
 // cuando el navegador bloquea las cookies de terceros. preload="none": nada se
@@ -26,7 +27,10 @@ export default function BackgroundMusic() {
         src={SRC}
         preload="none"
         aria-label={t.player.label}
-        onPlay={() => setPlaying(true)}
+        onPlay={(e) => {
+          pauseOtherAudio(e.currentTarget);
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
       />

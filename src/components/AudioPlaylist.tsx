@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useTranslations } from "@/i18n/useTranslations";
+import { pauseOtherAudio } from "@/lib/pauseOtherAudio";
 
 interface PlaylistTrack {
   title: string;
@@ -37,7 +38,10 @@ export default function AudioPlaylist({ tracks }: AudioPlaylistProps) {
     if (!audio) return;
     const onTime = () => setTime(audio.currentTime);
     const onMeta = () => setDuration(audio.duration);
-    const onPlay = () => setPlaying(true);
+    const onPlay = () => {
+      pauseOtherAudio(audio);
+      setPlaying(true);
+    };
     const onPause = () => setPlaying(false);
     const onEnded = () => {
       if (current < tracks.length - 1) select(current + 1);

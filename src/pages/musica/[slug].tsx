@@ -311,7 +311,8 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                             </p>
                           )}
 
-                          {track.soundcloudTrackUrl && (
+                          {/* Con audio propio la pista ya suena en el reproductor de arriba. */}
+                          {track.soundcloudTrackUrl && !track.audio && (
                             <div className="mt-5">
                               <SoundCloudFacade
                                 trackUrl={track.soundcloudTrackUrl}
