@@ -49,6 +49,12 @@ export interface Track {
    * así que vive aquí y no en una hoja aparte que se desincroniza.
    */
   durationSeconds?: number;
+  /**
+   * Audio para el reproductor propio de la página, en /public (MP3 a 128 kbps).
+   * Si todas las pistas lo tienen, la página usa este reproductor y no el de
+   * Bandcamp, que falla cuando el navegador bloquea las cookies de terceros.
+   */
+  audio?: string;
   /** Texto plano con saltos de línea. Las líneas [entre corchetes] se marcan solas. */
   lyrics?: string;
   /** Qué representa la pista dentro del concepto del disco. */
@@ -762,6 +768,7 @@ También soy`,
     tracks: [
       {
         title: "Va y viene",
+        audio: "/audio/demos/01-va-y-viene.mp3",
         isrc: "DO-A1R-26-00013",
         durationSeconds: 337,
         lyrics: `Siento que la vida se me va
@@ -777,6 +784,7 @@ Tu decadencia en mí`,
       },
       {
         title: "Lágrimas",
+        audio: "/audio/demos/02-lagrimas.mp3",
         isrc: "DO-A1R-26-00014",
         durationSeconds: 305,
         lyrics: `Tan fuerte
@@ -787,6 +795,7 @@ Tan tú y yo
       },
       {
         title: "El Camino",
+        audio: "/audio/demos/03-el-camino.mp3",
         isrc: "DO-A1R-26-00015",
         durationSeconds: 315,
         lyrics: `El camino es muy largo
@@ -809,6 +818,7 @@ Luna`,
       },
       {
         title: "La Villana",
+        audio: "/audio/demos/04-la-villana.mp3",
         isrc: "DO-A1R-26-00016",
         durationSeconds: 305,
         lyrics: `Contigo no sé por dónde empezar
@@ -840,6 +850,7 @@ Que iba a ser tan fugaz, así, así`,
       },
       {
         title: "Eres",
+        audio: "/audio/demos/05-eres.mp3",
         isrc: "DO-A1R-26-00017",
         durationSeconds: 309,
         lyrics: `Un simple trazo sonoro
@@ -870,6 +881,7 @@ En fantasías de esta vida misma`,
       },
       {
         title: "Invisible",
+        audio: "/audio/demos/06-invisible.mp3",
         isrc: "DO-A1R-26-00018",
         durationSeconds: 293,
         lyrics: `No sé
@@ -880,6 +892,7 @@ O si soy invisible`,
       },
       {
         title: "Una ola me abrazó",
+        audio: "/audio/demos/07-una-ola-me-abrazo.mp3",
         isrc: "DO-A1R-26-00019",
         durationSeconds: 363,
       },

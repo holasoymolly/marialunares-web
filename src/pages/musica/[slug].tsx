@@ -5,11 +5,17 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Seo from "@/components/Seo";
 import SoundCloudFacade from "@/components/SoundCloudFacade";
+import AudioPlaylist from "@/components/AudioPlaylist";
 import BandcampFacade from "@/components/BandcampFacade";
 import { useNewsletter } from "@/components/NewsletterProvider";
 import { useTranslations } from "@/i18n/useTranslations";
 import { LOCALES } from "@/i18n/translations";
-import { getRelease, hasOwnPage, releases, type Release } from "@/data/releases";
+import {
+  getRelease,
+  hasOwnPage,
+  releases,
+  type Release,
+} from "@/data/releases";
 
 // lemon.js abre el checkout en un overlay sin salir de la página.
 // createLemonSqueezy() vuelve a registrar el botón cuando se navega de una
@@ -26,7 +32,11 @@ interface ReleasePageProps {
 
 // Etiqueta de sección (Escuchar, Letra, Créditos, Enlaces).
 function SectionLabel({ children }: { children: string }) {
-  return <h2 className="mb-5 text-xs uppercase tracking-[0.2em] opacity-60">{children}</h2>;
+  return (
+    <h2 className="mb-5 text-xs uppercase tracking-[0.2em] opacity-60">
+      {children}
+    </h2>
+  );
 }
 
 // Letra en texto plano. Las marcas de estructura ([Verso 1], [Coro]…) se
@@ -36,12 +46,17 @@ function Lyrics({ text }: { text: string }) {
     <div className="max-w-[46ch] text-base leading-[1.9]">
       {text.split("\n").map((line, i) => {
         const trimmed = line.trim();
-        if (!trimmed) return <span key={i} aria-hidden="true" className="block h-5" />;
+        if (!trimmed)
+          return <span key={i} aria-hidden="true" className="block h-5" />;
         const isMarker = trimmed.startsWith("[");
         return (
           <span
             key={i}
-            className={isMarker ? "mt-3 block text-xs uppercase tracking-[0.18em] opacity-50" : "block"}
+            className={
+              isMarker
+                ? "mt-3 block text-xs uppercase tracking-[0.18em] opacity-50"
+                : "block"
+            }
           >
             {line}
           </span>
@@ -57,7 +72,8 @@ export default function ReleasePage({ release }: ReleasePageProps) {
   const { t, locale } = useTranslations();
   const { openNewsletter } = useNewsletter();
 
-  const description = locale === "en" ? release.descriptionEn : release.descriptionEs;
+  const description =
+    locale === "en" ? release.descriptionEn : release.descriptionEs;
 
   // El overlay de Lemon Squeezy necesita `embed=1` en la URL y la clase
   // `lemonsqueezy-button` en el enlace. Si el script no carga (o no hay JS),
@@ -65,33 +81,67 @@ export default function ReleasePage({ release }: ReleasePageProps) {
   const checkoutHref = release.checkoutUrl
     ? `${release.checkoutUrl}${release.checkoutUrl.includes("?") ? "&" : "?"}embed=1`
     : null;
+  // Reproductor propio cuando todas las pistas tienen su audio en /public.
+  const playlist =
+    release.tracks &&
+    release.tracks.length > 0 &&
+    release.tracks.every((tr) => tr.audio)
+      ? release.tracks.map((tr) => ({
+          title: tr.title,
+          audio: tr.audio as string,
+          durationSeconds: tr.durationSeconds,
+        }))
+      : null;
   const links = release.links ?? {};
   const platformLinks = [
-    { key: "bandcamp", href: links.bandcamp, icon: "mdi:bandcamp", label: "Bandcamp" },
-    { key: "soundcloud", href: links.soundcloud, icon: "mdi:soundcloud", label: "SoundCloud" },
-    { key: "youtube", href: links.youtube, icon: "mdi:youtube", label: "YouTube" },
+    {
+      key: "bandcamp",
+      href: links.bandcamp,
+      icon: "mdi:bandcamp",
+      label: "Bandcamp",
+    },
+    {
+      key: "soundcloud",
+      href: links.soundcloud,
+      icon: "mdi:soundcloud",
+      label: "SoundCloud",
+    },
+    {
+      key: "youtube",
+      href: links.youtube,
+      icon: "mdi:youtube",
+      label: "YouTube",
+    },
   ].filter((link) => Boolean(link.href));
 
   // "2017 · nueva versión 2026"
-  const yearLine = [release.year, release.reissueYear ? `${t.release.reissue} ${release.reissueYear}` : null]
+  const yearLine = [
+    release.year,
+    release.reissueYear ? `${t.release.reissue} ${release.reissueYear}` : null,
+  ]
     .filter(Boolean)
     .join(" · ");
 
   // "US$1.50". Se escribe igual en español y en inglés: el cobro es en dólares
   // y un formato local ("1,50 US$") solo añade dudas sobre la moneda.
   const priceLabel =
-    typeof release.priceUsd === "number" ? `US$${release.priceUsd.toFixed(2)}` : null;
+    typeof release.priceUsd === "number"
+      ? `US$${release.priceUsd.toFixed(2)}`
+      : null;
 
   // Prensa. Una emisión de radio se resume en una línea; la fecha se formatea
   // en UTC para que el servidor y el cliente pinten exactamente lo mismo.
   const press = release.press;
   const pressDate = press?.date
-    ? new Date(`${press.date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-US" : "es-ES", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      })
+    ? new Date(`${press.date}T12:00:00Z`).toLocaleDateString(
+        locale === "en" ? "en-US" : "es-ES",
+        {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        },
+      )
     : null;
   // "Sonó en KEXP (El Sonido), programada por Albina Cabrera · 12 de septiembre de 2026"
   const broadcastLine = press?.broadcast
@@ -135,12 +185,18 @@ export default function ReleasePage({ release }: ReleasePageProps) {
             {/* Contenido */}
             <div className="flex max-w-[46rem] flex-col gap-14">
               <header>
-                <h1 className="release-title font-bold tracking-tight">{release.title}</h1>
-                {yearLine && <p className="mt-4 text-sm opacity-60">{yearLine}</p>}
+                <h1 className="release-title font-bold tracking-tight">
+                  {release.title}
+                </h1>
+                {yearLine && (
+                  <p className="mt-4 text-sm opacity-60">{yearLine}</p>
+                )}
               </header>
 
               {description && (
-                <p className="max-w-[52ch] text-lg leading-relaxed opacity-90">{description}</p>
+                <p className="max-w-[52ch] text-lg leading-relaxed opacity-90">
+                  {description}
+                </p>
               )}
 
               {/* Descarga / compra. Lo que es solo para escuchar no lleva botón. */}
@@ -155,8 +211,14 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       rel="noopener noreferrer"
                       className="lemonsqueezy-button inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black transition duration-300 hover:bg-white/85 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
-                      <Icon icon="mdi:cart-outline" className="text-lg" aria-hidden="true" />
-                      {priceLabel ? `${t.release.buy} · ${priceLabel}` : t.release.buy}
+                      <Icon
+                        icon="mdi:cart-outline"
+                        className="text-lg"
+                        aria-hidden="true"
+                      />
+                      {priceLabel
+                        ? `${t.release.buy} · ${priceLabel}`
+                        : t.release.buy}
                     </a>
                   ) : (
                     <button
@@ -164,7 +226,11 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       disabled
                       className="inline-flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded-full border border-white/40 px-6 py-2.5 text-sm text-white/50"
                     >
-                      <Icon icon="mdi:tray-arrow-down" className="text-lg" aria-hidden="true" />
+                      <Icon
+                        icon="mdi:tray-arrow-down"
+                        className="text-lg"
+                        aria-hidden="true"
+                      />
                       {t.release.comingSoon}
                     </button>
                   )}
@@ -183,7 +249,15 @@ export default function ReleasePage({ release }: ReleasePageProps) {
               {release.soundcloudTrackUrl ? (
                 <section>
                   <SectionLabel>{t.release.listen}</SectionLabel>
-                  <SoundCloudFacade trackUrl={release.soundcloudTrackUrl} title={release.title} />
+                  <SoundCloudFacade
+                    trackUrl={release.soundcloudTrackUrl}
+                    title={release.title}
+                  />
+                </section>
+              ) : playlist ? (
+                <section>
+                  <SectionLabel>{t.release.listen}</SectionLabel>
+                  <AudioPlaylist tracks={playlist} />
                 </section>
               ) : (
                 release.bandcampAlbumId && (
@@ -193,6 +267,7 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       albumId={release.bandcampAlbumId}
                       trackCount={release.tracks?.length ?? 1}
                       title={release.title}
+                      albumUrl={release.links?.bandcamp}
                     />
                   </section>
                 )
@@ -211,7 +286,8 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                   <SectionLabel>{t.release.tracks}</SectionLabel>
                   <ol className="flex flex-col gap-14">
                     {release.tracks.map((track, i) => {
-                      const note = locale === "en" ? track.noteEn : track.noteEs;
+                      const note =
+                        locale === "en" ? track.noteEn : track.noteEs;
                       return (
                         <li key={track.title}>
                           <h3 className="flex items-baseline gap-3 text-xl font-bold tracking-tight">
@@ -258,7 +334,9 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       <p className="text-lg leading-relaxed">{broadcastLine}</p>
                       {press.quote && (
                         <blockquote className="mt-4">
-                          <p className="text-lg leading-relaxed">“{press.quote}”</p>
+                          <p className="text-lg leading-relaxed">
+                            “{press.quote}”
+                          </p>
                         </blockquote>
                       )}
                       {press.url && (
@@ -342,7 +420,11 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                           aria-label={`${link.label} (${t.release.externalHint})`}
                           className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2 text-sm transition duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                          <Icon icon={link.icon} className="text-lg" aria-hidden="true" />
+                          <Icon
+                            icon={link.icon}
+                            className="text-lg"
+                            aria-hidden="true"
+                          />
                           {link.label}
                         </a>
                       </li>
@@ -403,12 +485,16 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => {
   const activeLocales = locales ?? LOCALES;
 
   return {
-    paths: activeLocales.flatMap((locale) => slugs.map((slug) => ({ params: { slug }, locale }))),
+    paths: activeLocales.flatMap((locale) =>
+      slugs.map((slug) => ({ params: { slug }, locale })),
+    ),
     fallback: false,
   };
 };
 
-export const getStaticProps: GetStaticProps<ReleasePageProps> = async ({ params }) => {
+export const getStaticProps: GetStaticProps<ReleasePageProps> = async ({
+  params,
+}) => {
   const release = getRelease(String(params?.slug));
   if (!release || !hasOwnPage(release)) return { notFound: true };
   return { props: { release } };

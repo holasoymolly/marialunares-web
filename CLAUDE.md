@@ -58,6 +58,7 @@ src/
   pages/            index, sobre, musica/ (grid + [slug]), videos, fotos,
                     contacto, sitemap.xml, api/subscribe (+ _app, _document)
   components/       layout, Seo, BackgroundMusic, YouTubeFacade, SoundCloudFacade,
+                    AudioPlaylist (reproductor propio, audio en public/audio/), BandcampFacade,
                     Newsletter{Provider,Modal,Form}
   data/             releases.ts (catálogo de canciones) · photos.ts (galería de /fotos)
   i18n/             translations.ts (ES/EN dictionary) + useTranslations.ts
