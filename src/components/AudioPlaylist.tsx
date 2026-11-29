@@ -126,37 +126,39 @@ export default function AudioPlaylist({ tracks }: AudioPlaylistProps) {
         </div>
       </div>
 
-      <ol className="mt-4 flex flex-col border-t border-white/10 pt-2">
-        {tracks.map((item, i) => {
-          const active = i === current;
-          return (
-            <li key={item.audio}>
-              <button
-                type="button"
-                onClick={() => select(i)}
-                aria-current={active ? "true" : undefined}
-                className={`flex w-full items-center gap-3 rounded px-2 py-2 text-left text-sm transition hover:bg-white/10 ${
-                  active ? "opacity-100" : "opacity-60"
-                }`}
-              >
-                <span className="w-5 text-xs tabular-nums opacity-60">
-                  {active && playing ? (
-                    <Icon icon="mdi:volume-high" aria-hidden="true" />
-                  ) : (
-                    String(i + 1).padStart(2, "0")
-                  )}
-                </span>
-                <span className="flex-1 truncate">{item.title}</span>
-                {item.durationSeconds && (
-                  <span className="text-xs tabular-nums opacity-60">
-                    {formatTime(item.durationSeconds)}
+      {tracks.length > 1 && (
+        <ol className="mt-4 flex flex-col border-t border-white/10 pt-2">
+          {tracks.map((item, i) => {
+            const active = i === current;
+            return (
+              <li key={item.audio}>
+                <button
+                  type="button"
+                  onClick={() => select(i)}
+                  aria-current={active ? "true" : undefined}
+                  className={`flex w-full items-center gap-3 rounded px-2 py-2 text-left text-sm transition hover:bg-white/10 ${
+                    active ? "opacity-100" : "opacity-60"
+                  }`}
+                >
+                  <span className="w-5 text-xs tabular-nums opacity-60">
+                    {active && playing ? (
+                      <Icon icon="mdi:volume-high" aria-hidden="true" />
+                    ) : (
+                      String(i + 1).padStart(2, "0")
+                    )}
                   </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ol>
+                  <span className="flex-1 truncate">{item.title}</span>
+                  {item.durationSeconds && (
+                    <span className="text-xs tabular-nums opacity-60">
+                      {formatTime(item.durationSeconds)}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </div>
   );
 }

@@ -23,7 +23,7 @@ type Dict = {
   // lea como bolero tradicional. Del bolero viene la lírica, no la
   // instrumentación.
   brand: { descriptorShort: string; descriptorLong: string; place: string };
-  player: { play: string; label: string };
+  player: { play: string; pause: string; label: string };
   langToggle: { label: string; toEs: string; toEn: string };
   meta: Record<
     "home" | "sobre" | "musica" | "videos" | "fotos" | "contacto",
@@ -129,10 +129,15 @@ export const translations: Record<Locale, Dict> = {
     },
     brand: {
       descriptorShort: "Neo-bolero espacial, trip-hop y shoegaze",
-      descriptorLong: "Neo-bolero, trip-hop, shoegaze, noise y sonidos espaciales",
+      descriptorLong:
+        "Neo-bolero, trip-hop, shoegaze, noise y sonidos espaciales",
       place: "Aterricé en el Caribe, pero no soy de aquí…",
     },
-    player: { play: "Reproducir música", label: "Reproductor de música de fondo" },
+    player: {
+      play: "Reproducir música",
+      pause: "Pausar música",
+      label: "Reproductor de música de fondo",
+    },
     langToggle: { label: "Idioma", toEs: "ES", toEn: "EN" },
     meta: {
       home: {
@@ -170,11 +175,9 @@ export const translations: Record<Locale, Dict> = {
     sobre: {
       eyebrow: "Sobre",
       whatLabel: "Qué es",
-      what:
-        "Maria Lunares es el proyecto musical de Cinthya (Molly) Paulino. Neo-bolero espacial: la lírica del bolero; el desamor, la melancolía sin vergüenza, la entrega total, en la línea de La Lupe; escrita sobre trip-hop, shoegaze, noise y sonidos espaciales. Del bolero viene la escritura, no la instrumentación: la herida de siempre, contada con mis sonidos de adentro.",
+      what: "Maria Lunares es el proyecto musical de Cinthya (Molly) Paulino. Neo-bolero espacial: la lírica del bolero; el desamor, la melancolía sin vergüenza, la entrega total, en la línea de La Lupe; escrita sobre trip-hop, shoegaze, noise y sonidos espaciales. Del bolero viene la escritura, no la instrumentación: la herida de siempre, contada con mis sonidos de adentro.",
       mlLabel: "ML",
-      ml:
-        "ML es quien canta. Una entidad andrógina y oscura que llegó tarde a un mundo que no acaba de entender, y que observa la experiencia humana: el cuerpo, el amor, la culpa, la belleza; como quien mira algo por primera vez. No vine a encajar. Vine a mirar, y a contarte lo que vi.",
+      ml: "ML es quien canta. Una entidad andrógina y oscura que llegó tarde a un mundo que no acaba de entender, y que observa la experiencia humana: el cuerpo, el amor, la culpa, la belleza; como quien mira algo por primera vez. No vine a encajar. Vine a mirar, y a contarte lo que vi.",
       projectLabel: "El proyecto",
       project:
         "Nació en 2008 como una exploración autodidacta e intuitiva, y desde entonces ha transitado el indie pop, la electrónica, el trip-hop, el shoegaze y el noise. Hoy el centro es la canción: escribir, componer, interpretar, y cuidar el universo visual tanto como el sonido.",
@@ -262,10 +265,15 @@ export const translations: Record<Locale, Dict> = {
     },
     brand: {
       descriptorShort: "Spatial neo-bolero, trip-hop and shoegaze",
-      descriptorLong: "Neo-bolero, trip-hop, shoegaze, noise and spatial sounds",
+      descriptorLong:
+        "Neo-bolero, trip-hop, shoegaze, noise and spatial sounds",
       place: "I landed in the Caribbean, but I'm not from here…",
     },
-    player: { play: "Play music", label: "Background music player" },
+    player: {
+      play: "Play music",
+      pause: "Pause music",
+      label: "Background music player",
+    },
     langToggle: { label: "Language", toEs: "ES", toEn: "EN" },
     meta: {
       home: {
@@ -303,11 +311,9 @@ export const translations: Record<Locale, Dict> = {
     sobre: {
       eyebrow: "About",
       whatLabel: "What it is",
-      what:
-        "Maria Lunares is the music project of Cinthya (Molly) Paulino. Spatial neo-bolero: the lyrics of the bolero; heartbreak, unashamed melancholy, total surrender, in the vein of La Lupe; written over trip-hop, shoegaze, noise and spatial sounds. The bolero is in the writing, not the instrumentation: the same old wound, told with my sounds.",
+      what: "Maria Lunares is the music project of Cinthya (Molly) Paulino. Spatial neo-bolero: the lyrics of the bolero; heartbreak, unashamed melancholy, total surrender, in the vein of La Lupe; written over trip-hop, shoegaze, noise and spatial sounds. The bolero is in the writing, not the instrumentation: the same old wound, told with my sounds.",
       mlLabel: "ML",
-      ml:
-        "ML is the one who sings. An androgynous, dark entity who arrived late to a world she still doesn't quite understand, watching human experience: the body, love, guilt, beauty; like someone seeing it for the first time. I didn't come to fit in. I came to look, and to tell you what I saw.",
+      ml: "ML is the one who sings. An androgynous, dark entity who arrived late to a world she still doesn't quite understand, watching human experience: the body, love, guilt, beauty; like someone seeing it for the first time. I didn't come to fit in. I came to look, and to tell you what I saw.",
       projectLabel: "The project",
       project:
         "It began in 2008 as a self-taught, intuitive exploration, moving through indie pop, electronica, trip-hop, shoegaze and noise. Today the song is at the center: writing, composing, performing, and caring for the visual universe as much as the sound.",
@@ -377,7 +383,8 @@ export const translations: Record<Locale, Dict> = {
       pronouns: "Pronouns",
       pronounsValue: "she/her",
       fcc: "FCC",
-      fccValue: "No explicit language. No clean edit needed — safe to air as is.",
+      fccValue:
+        "No explicit language. No clean edit needed — safe to air as is.",
       about: "About the project",
       publicPage: "Public page for this song",
       contact: "Contact",
