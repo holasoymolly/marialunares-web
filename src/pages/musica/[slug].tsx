@@ -193,6 +193,7 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       albumId={release.bandcampAlbumId}
                       trackCount={release.tracks?.length ?? 1}
                       title={release.title}
+                      albumUrl={release.links?.bandcamp}
                     />
                   </section>
                 )
