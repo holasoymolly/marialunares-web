@@ -57,11 +57,15 @@ export default function AudioPlaylist({ tracks }: AudioPlaylistProps) {
     };
   });
 
+  function play(audio: HTMLAudioElement) {
+    audio.play().catch(() => setPlaying(false));
+  }
+
   function select(index: number) {
     const audio = audioRef.current;
     if (!audio) return;
-    if (index === current) {
-      if (audio.paused) void audio.play();
+    if (index === current && audio.getAttribute("src")) {
+      if (audio.paused) play(audio);
       else audio.pause();
       return;
     }
@@ -69,7 +73,7 @@ export default function AudioPlaylist({ tracks }: AudioPlaylistProps) {
     setTime(0);
     setDuration(tracks[index].durationSeconds ?? 0);
     audio.src = tracks[index].audio;
-    void audio.play();
+    play(audio);
   }
 
   function toggle() {
@@ -87,7 +91,8 @@ export default function AudioPlaylist({ tracks }: AudioPlaylistProps) {
 
   return (
     <div className="w-full max-w-[34rem] rounded-lg border border-white/15 bg-white/[0.03] p-4">
-      <audio ref={audioRef} src={track.audio} preload="none" />
+      {/* El src se pone a mano en select(): si React lo cambiara al re-renderizar, interrumpiría el play(). */}
+      <audio ref={audioRef} preload="none" />
 
       <div className="flex items-center gap-4">
         <button
