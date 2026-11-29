@@ -64,6 +64,9 @@ type Dict = {
     playAlbum: string;
     bandcampPlayerLabel: string;
     bandcampFallback: string;
+    playTrack: string;
+    pauseTrack: string;
+    seek: string;
     listenOnly: string;
     buy: string;
     comingSoon: string;
@@ -197,6 +200,9 @@ export const translations: Record<Locale, Dict> = {
       playAlbum: "Escuchar el disco",
       bandcampPlayerLabel: "Reproductor de Bandcamp",
       bandcampFallback: "¿No carga? Escúchalo en Bandcamp",
+      playTrack: "Reproducir",
+      pauseTrack: "Pausar",
+      seek: "Posición en la canción",
       listenOnly: "Solo para escuchar.",
       buy: "Comprar",
       comingSoon: "Próximamente",
@@ -327,6 +333,9 @@ export const translations: Record<Locale, Dict> = {
       playAlbum: "Play the album",
       bandcampPlayerLabel: "Bandcamp player",
       bandcampFallback: "Not loading? Listen on Bandcamp",
+      playTrack: "Play",
+      pauseTrack: "Pause",
+      seek: "Position in the song",
       listenOnly: "For listening only.",
       buy: "Buy",
       comingSoon: "Coming soon",
