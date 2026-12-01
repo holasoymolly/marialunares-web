@@ -139,6 +139,11 @@ export interface Release {
    * las cookies de terceros (iPhone, navegador de Instagram).
    */
   audio?: string;
+  /**
+   * Qué pistas del disco entran en la música de fondo (botón de la esquina),
+   * por posición desde 1. Sin este campo entran todas las que tengan `audio`.
+   */
+  backgroundTracks?: number[];
   /** Pista de SoundCloud para el adelanto embebido de la página. */
   soundcloudTrackUrl?: string;
   /**
@@ -472,6 +477,9 @@ Están las almas`,
     title: "Sol: Trips",
     year: 2023,
     cover: "/images/covers/ml-sol-trips-coverart.webp",
+    // En la música de fondo solo la remezcla de Maria Lunares: va justo
+    // después de Sol y cinco versiones seguidas serían demasiadas.
+    backgroundTracks: [2],
     descriptionEs:
       "La misma canción atravesada por cinco cabezas distintas. Arialdo AP, Maria Lunares, Mkni, Romnie y Ben Garcia remezclan Sol y la llevan de lo lento a lo agresivo y lo experimental, sin repetirse.",
     descriptionEn:
