@@ -57,7 +57,7 @@ Pégala tal cual, con sus saltos de línea. Si marcas partes entre corchetes
 
 ## Venta
 
-- **URL de checkout de Lemon Squeezy**:
+- **Clave del producto en Payhip** (lo que va detrás de `payhip.com/b/`):
 
 Si aún no tienes el producto creado, déjalo en blanco: la página sale con el
 botón "Próximamente" y lo enchufamos después.

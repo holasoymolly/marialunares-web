@@ -1,4 +1,5 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
+import { useEffect } from "react";
 import Image from "next/image";
 import Script from "next/script";
 import Link from "next/link";
@@ -17,12 +18,12 @@ import {
   type Release,
 } from "@/data/releases";
 
-// lemon.js abre el checkout en un overlay sin salir de la página.
-// createLemonSqueezy() vuelve a registrar el botón cuando se navega de una
-// página de release a otra sin recargar.
+// payhip.js abre el checkout en un overlay sin salir de la página. Registra
+// los botones `.payhip-buy-button` al cargar; al navegar de un release a otro
+// sin recargar hay que volver a registrarlos con initiateBuyButtons().
 declare global {
   interface Window {
-    createLemonSqueezy?: () => void;
+    Payhip?: { Button?: { initiateBuyButtons?: () => void } };
   }
 }
 
@@ -75,12 +76,18 @@ export default function ReleasePage({ release }: ReleasePageProps) {
   const description =
     locale === "en" ? release.descriptionEn : release.descriptionEs;
 
-  // El overlay de Lemon Squeezy necesita `embed=1` en la URL y la clase
-  // `lemonsqueezy-button` en el enlace. Si el script no carga (o no hay JS),
-  // el mismo href abre el checkout en una pestaña nueva: nunca se queda muerto.
-  const checkoutHref = release.checkoutUrl
-    ? `${release.checkoutUrl}${release.checkoutUrl.includes("?") ? "&" : "?"}embed=1`
+  // El overlay de Payhip necesita la clase `payhip-buy-button` y
+  // `data-product` en el enlace. Si el script no carga (o no hay JS), el mismo
+  // href abre la página del producto en una pestaña nueva: nunca se queda muerto.
+  const checkoutHref = release.payhipProduct
+    ? `https://payhip.com/b/${release.payhipProduct}`
     : null;
+
+  // Al cambiar de release sin recargar, el enlace nuevo aún no tiene el
+  // overlay: se vuelve a registrar. En la primera carga lo hace el propio script.
+  useEffect(() => {
+    window.Payhip?.Button?.initiateBuyButtons?.();
+  }, [release.slug]);
   // Reproductor propio cuando todas las pistas tienen su audio en /public.
   const playlist =
     release.tracks &&
@@ -217,7 +224,10 @@ export default function ReleasePage({ release }: ReleasePageProps) {
                       href={checkoutHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="lemonsqueezy-button inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black transition duration-300 hover:bg-white/85 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      data-product={release.payhipProduct}
+                      data-theme="none"
+                      data-method="overlay"
+                      className="payhip-buy-button inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black transition duration-300 hover:bg-white/85 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                       <Icon
                         icon="mdi:cart-outline"
@@ -247,9 +257,8 @@ export default function ReleasePage({ release }: ReleasePageProps) {
 
               {checkoutHref && (
                 <Script
-                  src="https://assets.lemonsqueezy.com/lemon.js"
+                  src="https://payhip.com/payhip.js"
                   strategy="afterInteractive"
-                  onLoad={() => window.createLemonSqueezy?.()}
                 />
               )}
 

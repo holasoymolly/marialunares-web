@@ -7,7 +7,7 @@
 A small content site on **Next.js 15 (Pages Router)**, deployed on **Vercel**. There is no
 database and no custom backend — content is either hardcoded in the pages, typed into the release
 catalogue (`src/data/releases.ts`), or pulled from embeds (YouTube, SoundCloud) and external links
-(Printful shop, Hypeddit smart links, Lemon Squeezy checkout). The newsletter signup is
+(Printful shop, Hypeddit smart links, Payhip checkout). The newsletter signup is
 native (Kit). Traffic is measured with Vercel Web Analytics (`<Analytics />` in `_app.tsx`).
 
 ## Pages (`src/pages`)
@@ -81,7 +81,7 @@ The release catalogue is a typed array and the single source of truth for `/musi
 |---|---|---|
 | YouTube | `/videos` | Embeds via `youtube-nocookie.com`, lazy facade. |
 | SoundCloud | background player + release previews | Background player: track "Lejos". Previews: `soundcloudTrackUrl` per release. |
-| Lemon Squeezy | release download CTA | `checkoutUrl` per release. Empty = disabled "Próximamente" button. When set, `lemon.js` (loaded with `next/script`, `afterInteractive`) opens the checkout in an overlay; the link keeps `target="_blank"` as a no-JS fallback. |
+| Payhip | release download CTA | `payhipProduct` (product key) per release. Empty = disabled "Próximamente" button. When set, `payhip.js` (loaded with `next/script`, `afterInteractive`) opens the checkout in an overlay (`payhip-buy-button`, `data-method="overlay"`, `data-theme="none"` keeps our own styling); on client-side navigation the page calls `Payhip.Button.initiateBuyButtons()`. The link points to `payhip.com/b/<key>` with `target="_blank"` as a no-JS fallback. Replaced Lemon Squeezy, which stops processing payments on 2027-03-31. |
 | Printful | nav "Tienda" + `/tienda` redirect | External storefront `marialunares.printful.me`. ⚠️ **Es una Quick Store: el checkout solo acepta direcciones de EE.UU.**, así que el público español y europeo no puede comprar. Decisión pendiente en [TIENDA.md](TIENDA.md). |
 | Hypeddit | `/musica` cover links | Smart links to streaming platforms. |
 | Vercel Web Analytics | `<Analytics />` en `_app.tsx` | Visitas por página, sin cookies. Plan **Hobby**: no hay *custom events*, así que los clics salientes (p. ej. a la tienda) no se pueden medir. |

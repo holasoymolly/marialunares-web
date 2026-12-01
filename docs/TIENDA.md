@@ -19,7 +19,7 @@
 ## Análisis de agosto (28-08-2026)
 
 Este documento es solo sobre la tienda de **artículos físicos** (Printful).
-La venta de música digital (Lemon Squeezy, `checkoutUrl` por release) no entra
+La venta de música digital (Payhip, `payhipProduct` por release) no entra
 aquí y no se toca; para la compra de varios releases a la vez ver
 [CARRITO.md](CARRITO.md).
 

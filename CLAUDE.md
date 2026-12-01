@@ -97,10 +97,12 @@ una canción nueva basta con añadir un objeto al array `releases`:
    `soundcloudTrackUrl`.
 4. Pon `hasPage: true` cuando las descripciones ES/EN estén escritas. Sin ese flag la portada de
    `/musica` enlaza a `externalUrl` (smart link de Hypeddit) en lugar de a la página interna.
-5. Pega el `checkoutUrl` de Lemon Squeezy cuando exista. Vacío = botón "Próximamente" deshabilitado.
-6. Pon `priceUsd` con el mismo precio que cobra Lemon Squeezy. Sale en el botón ("Comprar ·
-   US$1.50") para que nadie llegue al checkout sin saber el precio. **No se lee de la API de
-   Lemon Squeezy: si cambias el precio allí, cámbialo aquí.**
+5. Pon en `payhipProduct` la clave del producto en Payhip (lo que va detrás de `payhip.com/b/`)
+   cuando exista. Vacío = botón "Próximamente" deshabilitado. El botón abre el checkout de Payhip
+   encima de la página (`payhip.js`, overlay).
+6. Pon `priceUsd` con el mismo precio que cobra Payhip (el mínimo: allí se puede pagar más). Sale en
+   el botón ("Comprar · US$1.50") para que nadie llegue al checkout sin saber el precio. **No se lee
+   de la API de Payhip: si cambias el precio allí, cámbialo aquí.**
 
 **Prensa.** `press` sirve para dos casos. Una reseña escrita lleva `quote`, `author` y `outlet`.
 Una emisión de radio lleva `broadcast: true` y entonces la página muestra primero el hecho de que

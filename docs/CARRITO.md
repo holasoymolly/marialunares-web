@@ -5,8 +5,10 @@
 > **Estado: aparcado.** Analizado el 27 de agosto de 2026, sin implementar. La
 > web sigue con un botón de compra por release.
 >
-> Lemon Squeezy podría añadir carrito en cualquier momento: **volver a verificar
-> antes de actuar sobre este documento.**
+> ⚠️ **Desactualizado:** la tienda pasó de Lemon Squeezy a **Payhip** (Lemon deja
+> de cobrar el 31-mar-2027). Payhip **sí tiene carrito** (`payhip-add-to-cart-button`
+> con `payhip.js`), así que lo de abajo describe un problema que ya no existe.
+> Rehacer este análisis antes de actuar sobre él.
 
 ## La pregunta
 

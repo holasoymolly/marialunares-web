@@ -124,12 +124,16 @@ export interface Release {
   press?: ReleasePress;
   credits?: ReleaseCredits;
   links?: ReleaseLinks;
-  /** Enlace de compra/descarga (Lemon Squeezy). Vacío = "Próximamente". */
-  checkoutUrl?: string;
   /**
-   * Precio en dólares, el mismo que cobra Lemon Squeezy. Se enseña en el botón
-   * para que nadie llegue al checkout sin saber lo que cuesta. Si se cambia el
-   * precio en Lemon Squeezy, hay que cambiarlo aquí: no se lee de su API.
+   * Clave del producto en Payhip: lo que va detrás de `payhip.com/b/`.
+   * Vacía = "Próximamente".
+   */
+  payhipProduct?: string;
+  /**
+   * Precio en dólares, el mismo que cobra Payhip (es el mínimo: allí se puede
+   * pagar más). Se enseña en el botón para que nadie llegue al checkout sin
+   * saber lo que cuesta. Si se cambia el precio en Payhip, hay que cambiarlo
+   * aquí: no se lee de su API.
    */
   priceUsd?: number;
   /**
@@ -255,8 +259,7 @@ Aunque duela, ya ves`,
       soundcloud: "https://soundcloud.com/marialunares/lejos",
       youtube: "https://youtu.be/np_QGVpW8iA",
     },
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/4c1fe1ee-6a83-4c14-8da2-9d80939ab2e5",
+    payhipProduct: "o2QuW",
     priceUsd: 1.5,
     externalUrl: "https://hypeddit.com/7cfw0z",
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/lejos",
@@ -321,8 +324,7 @@ Y buena suerte`,
       date: "2026-09-07",
       broadcast: true,
     },
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/3d3adc09-ffe6-4384-be81-2b0d4d5d0bd5",
+    payhipProduct: "1Zije",
     priceUsd: 1.5,
     // Se conserva el smart link anterior; al tener hasPage, la grid enlaza a la página propia.
     externalUrl: "https://hypeddit.com/wdp8t4",
@@ -439,8 +441,7 @@ Están las almas`,
       youtube:
         "https://www.youtube.com/watch?v=4rwvryIMs4o&list=PLTqHMTT-k-sF36fA0-edzL7zwMXYQh4pS",
     },
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/496b0382-2660-4001-854a-cacf3fa1a3dd",
+    payhipProduct: "KocR6",
     priceUsd: 6.0,
     externalUrl: "https://hypeddit.com/l3psaf",
     hasPage: true,
@@ -525,8 +526,7 @@ Están las almas`,
     },
     // El reproductor acepta una lista de SoundCloud igual que una pista suelta.
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/sets/sol-trips",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/373bbd6d-b912-46e5-b26e-2837209614a5",
+    payhipProduct: "Zt6lL",
     priceUsd: 7.5,
     externalUrl: "https://hypeddit.com/jz5sqo",
     hasPage: true,
@@ -605,8 +605,7 @@ Que no lo entiendo
       youtube: "https://youtu.be/SXA7ElJeK60",
     },
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/sol",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/8b9cf9a2-0aac-469d-bd11-5db3b92ba840",
+    payhipProduct: "8sbTf",
     priceUsd: 1.5,
     externalUrl: "https://hypeddit.com/uz51hf",
     hasPage: true,
@@ -653,8 +652,7 @@ Y tú sabes cómo envolverme`,
       youtube: "https://youtu.be/fFe3-0NHnVg",
     },
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/sabes",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/d3f13b02-6aa8-4053-ada4-9d50dfcb50d3",
+    payhipProduct: "QZtST",
     priceUsd: 1.5,
     hasPage: true,
   },
@@ -702,8 +700,7 @@ Pero déjame probar tus labios debajo de ellas`,
       bandcamp: "https://marialunares.bandcamp.com/album/luna",
       youtube: "https://youtu.be/PV50x6TTWKA",
     },
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/f12d21f6-22ff-4bde-bd6b-a8d2ca0f2a9a",
+    payhipProduct: "7TAjf",
     priceUsd: 1.5,
     hasPage: true,
   },
@@ -740,8 +737,7 @@ Que cuelga de mi alma`,
       youtube: "https://youtu.be/MZ3GH9DKR6c",
     },
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/sombra",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/84f5d79f-43df-47aa-8a3b-9d1590b7a51e",
+    payhipProduct: "2Ticm",
     priceUsd: 1.5,
     hasPage: true,
   },
@@ -801,8 +797,7 @@ También soy`,
       youtube: "https://youtu.be/o-nTgMCuISE",
     },
     soundcloudTrackUrl: "https://soundcloud.com/marialunares/raices",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/2e3cfe12-4c0a-4b09-a530-147ab0f4e429",
+    payhipProduct: "YbFeM",
     priceUsd: 1.5,
     hasPage: true,
   },
@@ -960,8 +955,7 @@ O si soy invisible`,
     },
     // No están en SoundCloud: se escuchan con el reproductor de Bandcamp.
     bandcampAlbumId: "761046385",
-    checkoutUrl:
-      "https://marialunares.lemonsqueezy.com/checkout/buy/ba1c25e1-d6ba-42e6-bb1e-66f09ccac6b1",
+    payhipProduct: "vWBnX",
     priceUsd: 7,
     hasPage: true,
   },
