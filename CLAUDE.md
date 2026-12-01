@@ -121,6 +121,14 @@ cookies bloqueadas, navegador de Instagram; caso real, nov-2026). Solo suena uno
 play, `src/lib/pauseOtherAudio.ts` pausa los demás `<audio>` (el de fondo incluido). *Jueves* sigue en SoundCloud: es
 versión de una canción ajena y no se aloja aquí.
 
+**Música de fondo (botón «Reproducir música»).** `src/components/BackgroundMusic.tsx` arma una cola
+con toda la música que tiene audio propio, sacada de `releases.ts`: de la más nueva a la más vieja
+por `year` (a igual año, el orden del array). Sencillo = su `audio`; disco = cada pista con `audio`.
+Un disco puede limitar qué pistas entran con `backgroundTracks` (números de pista, desde 1): *Sol:
+Trips* solo pone la remezcla de Maria Lunares. Al acabar una pista pasa sola a la siguiente; tras la
+última, para y vuelve al principio. Mientras suena, el botón muestra el título. Una canción nueva
+con `audio` entra sola al principio de la cola; no hay que tocar el componente.
+
 El sitemap (`src/pages/sitemap.xml.ts`) se genera desde ese mismo array, así que la ruta nueva
 aparece sola. No hay ningún otro archivo que tocar.
 
